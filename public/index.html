@@ -50,6 +50,22 @@
       backdrop-filter: blur(4px);
     }
 
+    .about {
+      width: 90%;
+      max-width: 640px;
+      margin: 28px auto 0;
+      padding: 24px;
+      background: rgba(0,0,0,0.78);
+      border: 1px solid rgba(212,175,55,0.45);
+      border-radius: 14px;
+      line-height: 1.7;
+      color: #e8d9a8;
+    }
+    .about h2 { font-family: 'Uncial Antiqua', serif; color: #D4AF37; margin-bottom: 10px; }
+    .about p { margin-bottom: 8px; }
+    .about ul, .about ol { padding-left: 22px; margin-bottom: 10px; }
+    .about a { color: #D4AF37; }
+
     /* ============================
        GUILD LOADING SCREEN
     ============================ */
@@ -129,15 +145,77 @@
   <section class="login-panel">
     <h2 class="panel-title">Member Login</h2>
 
-    <input id="loginUser" type="text" placeholder="Username">
-    <input id="loginPass" type="password" placeholder="Password">
-
-    <button class="login-btn" onclick="login()">Enter the Guild</button>
+    <form id="loginForm">
+      <input id="loginUser" type="text" placeholder="Username" autocomplete="username" required>
+      <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="login-btn" id="loginButton" type="submit">Enter the Guild</button>
+    </form>
+    <p id="loginError" role="alert" style="color:#ff8888"></p>
 
     <p class="new-here">
       New to the Guild?<br>
-      <a onclick="go('/pages/guild-entry.html')">Enter the Inner Hall</a>
+      <a onclick="go('/pages/join')">Create your Guild account</a>
     </p>
+  </section>
+
+  <section class="about">
+    <h2>What Is the Guild?</h2>
+    <p>
+      The Guild is a private trading school run by a trader who builds his own tools.
+      It is a brotherhood and sisterhood for people who want to stop guessing and start
+      reading the market with a plan. You learn stocks and options from the ground up,
+      prove what you know, and study real setups before the market opens.
+    </p>
+  </section>
+
+  <section class="about">
+    <h2>The Guild Creed</h2>
+    <p><strong>Study before you strike.</strong> Levels, trend and plan come before any entry.</p>
+    <p><strong>No guessing.</strong> Know what you are entering, where, and why.</p>
+    <p><strong>Know your exit.</strong> Every idea has a target and a point where it is wrong.</p>
+    <p><strong>Protect your capital.</strong> Small size, no revenge trades, no chasing.</p>
+  </section>
+
+  <section class="about">
+    <h2>What You Will Master</h2>
+    <ul>
+      <li>Candlesticks and chart patterns</li>
+      <li>Support, resistance and even numbers</li>
+      <li>Looking left across timeframes</li>
+      <li>Moving averages and trend</li>
+      <li>Options chains, calls, puts and time decay</li>
+      <li>Account rules, risk and discipline</li>
+    </ul>
+  </section>
+
+  <section class="about">
+    <h2>Inside the Walls</h2>
+    <p><strong>Training Hall:</strong> lessons and drills you can revisit any time.</p>
+    <p><strong>Quiz Hall:</strong> short trials that test each lesson and earn experience points.</p>
+    <p>
+      <strong>Night Watch:</strong> the Guild Master posts the trades he is watching for the next session,
+      with what he expects price to do and, when useful, his marked-up chart.
+    </p>
+  </section>
+
+  <section class="about">
+    <h2>The Path of Rank</h2>
+    <p>Earn up to 200 XP. Your best score on each trial counts, so keep training.</p>
+    <p>Initiate (0) → Squire (25) → Apprentice (50) → Journeyman (80) → Strategist (120) → Champion (160) → Dragonslayer (200)</p>
+  </section>
+
+  <section class="about">
+    <h2>How to Join</h2>
+    <ol>
+      <li>Create your Guild account.</li>
+      <li>Complete your <a href="/pages/guild-entry">entry contribution</a>.</li>
+      <li>The Guild Master approves you.</li>
+      <li>Sign in and take The Initiate's Oath.</li>
+    </ol>
+    <p><small>
+      The Guild provides education, not financial advice. Trading and options carry a real risk of loss,
+      including everything you put into a trade. No result or income is promised.
+    </small></p>
   </section>
 
   <section class="quick-links">
@@ -152,6 +230,7 @@
   </section>
 
   <script src="/assets/js/index.js" defer></script>
+  <script src="/guild/assets/js/auth.js" defer></script>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
