@@ -64,7 +64,8 @@ async function saveAccess() {
     localStorage.setItem("guild_role", "member");
     localStorage.setItem("guild_unlock_until", "forever");
 
-    window.location.href = "/guild/pages/guild.html";
+    // Access is granted by the Guild Master approving the account.
+    window.location.href = "/pages/join";
   };
 }
 

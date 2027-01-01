@@ -66,4 +66,12 @@ function updateGuildHUD() {
 // =========================
 // INIT
 // =========================
-document.addEventListener("DOMContentLoaded", updateGuildHUD);
+document.addEventListener("DOMContentLoaded", async () => {
+  updateGuildHUD();
+  // Signed-in students see the XP recorded on the server.
+  const response = await fetch("/api/me").catch(() => null);
+  if (!response?.ok) return;
+  const me = await response.json();
+  const xpEl = document.getElementById("guildXP");
+  if (xpEl && !me.master) xpEl.textContent = `${me.rank} · XP: ${me.xp}/${me.cap}`;
+});

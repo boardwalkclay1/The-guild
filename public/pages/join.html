@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Join the Guild</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/image/the-guild.png">
+  <link rel="stylesheet" href="/guild/portal/app.css">
+</head>
+<body>
+  <main style="max-width:480px">
+    <form class="card" id="joinForm">
+      <h1>Join the Guild</h1>
+      <p>Create your name in the Guild. The Guild Master opens the gate once your entry contribution is confirmed.</p>
+      <label>Your name <input id="name" required maxlength="60" autocomplete="name"></label>
+      <label>Email or username <input id="username" required maxlength="100" autocomplete="username"></label>
+      <label>Password (8+ characters) <input id="password" type="password" required minlength="8" autocomplete="new-password"></label>
+      <div class="row" style="margin-top:16px">
+        <button class="primary" type="submit">Request entry</button>
+        <a href="/pages/login">Already a member?</a>
+      </div>
+    </form>
+    <section class="card" id="done" hidden>
+      <h2>Your request is in</h2>
+      <p>Complete your entry contribution, using the same name, so the Guild Master can approve you.</p>
+      <p style="margin-top:14px"><a class="btn" href="/pages/guild-entry">Guild entry payment</a></p>
+    </section>
+  </main>
+  <script type="module">
+    import { $, api, act } from "/guild/portal/common.js";
+    $("#joinForm").addEventListener("submit", act(async () => {
+      await api("signup", "POST", { name: $("#name").value, username: $("#username").value, password: $("#password").value });
+      $("#joinForm").hidden = true;
+      $("#done").hidden = false;
+    }));
+  </script>
+</body>
+</html>

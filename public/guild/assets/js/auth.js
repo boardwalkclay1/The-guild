@@ -44,9 +44,11 @@ async function login() {
       return;
     }
 
-    // The backend must issue a secure HttpOnly session cookie.
+    // The backend issues a secure HttpOnly session cookie.
     // Do not use localStorage to grant paid membership.
-    window.location.href = "/guild/guild.html";
+    window.location.href = data.role === "master"
+      ? "/guild/portal/master"
+      : "/guild/portal/student";
 
   } catch (error) {
     console.error("Guild login error:", error);

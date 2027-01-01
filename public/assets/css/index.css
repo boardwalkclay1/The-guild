@@ -29,6 +29,7 @@ html, body {
 }
 
 .top-nav a {
+  white-space: nowrap;
   margin: 0 14px;
   font-size: 1rem;
   color: #D4AF37;
